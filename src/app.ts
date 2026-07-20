@@ -1,9 +1,11 @@
+import { toNodeHandler } from 'better-auth/node';
 import express, { Application } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import { config } from './config';
 import apiRoutes from './routes';
+import { auth } from './config/auth';
 import { errorHandler } from './middleware/errorHandler';
 import { notFound } from './middleware/notFound';
 import { requestLogger } from './middleware/requestLogger';
@@ -49,6 +51,12 @@ export function createApp(): Application {
 
   // ─── Request logging ─────────────────────────────────────────────────────
   app.use(requestLogger);
+
+  // ─── Better Auth handler ─────────────────────────────────────────────────
+  // Serves /api/auth/* (sign-up, sign-in, session, callback, etc.). Must run
+  // after the body parser and BEFORE the API routes so auth endpoints resolve.
+  // `app.use` (not the `*` wildcard) is the most reliable form on Express 4.
+  app.use("/api/auth", toNodeHandler(auth));
 
   // ─── API routes ──────────────────────────────────────────────────────────
   app.use('/api', apiRoutes);

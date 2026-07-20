@@ -2,10 +2,7 @@ import { Schema, model, Document, Model, Types } from 'mongoose';
 
 // ─── TypeScript Interfaces ────────────────────────────────────────────────────
 
-export interface IIngredient {
-  name: string;
-  quantity: string;
-}
+// Removed IIngredient interface as we use an array of strings now
 
 export type DifficultyLevel = 'easy' | 'medium' | 'hard';
 
@@ -14,7 +11,7 @@ export interface IRecipe extends Document {
   title: string;
   shortDescription: string;
   fullDescription: string;
-  ingredients: IIngredient[];
+  ingredients: string[];
   steps: string[];
   cuisine: string;
   dietType: string;
@@ -31,22 +28,7 @@ export interface IRecipe extends Document {
 export interface IRecipeModel extends Model<IRecipe> {}
 
 // ─── Sub-Schemas ──────────────────────────────────────────────────────────────
-
-const IngredientSchema = new Schema<IIngredient>(
-  {
-    name: {
-      type: String,
-      required: [true, 'Ingredient name is required'],
-      trim: true,
-    },
-    quantity: {
-      type: String,
-      required: [true, 'Ingredient quantity is required'],
-      trim: true,
-    },
-  },
-  { _id: false }, // Array item — no separate _id needed
-);
+// (Removed IngredientSchema)
 
 // ─── Main Schema ──────────────────────────────────────────────────────────────
 
@@ -70,10 +52,10 @@ const RecipeSchema = new Schema<IRecipe, IRecipeModel>(
       trim: true,
     },
     ingredients: {
-      type: [IngredientSchema],
+      type: [String],
       required: [true, 'At least one ingredient is required'],
       validate: {
-        validator: (arr: IIngredient[]): boolean => arr.length > 0,
+        validator: (arr: string[]): boolean => arr.length > 0,
         message: 'Recipe must have at least one ingredient',
       },
     },
