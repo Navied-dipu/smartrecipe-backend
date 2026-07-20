@@ -25,8 +25,9 @@ export const auth = betterAuth({
     },
   },
   trustedOrigins: [
-    process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000',
-    process.env.FRONTEND_ORIGIN || 'http://localhost:3000',
-    'http://localhost:3000',
+    // Support comma-separated origins, e.g. "http://localhost:3000,https://smartrecipe.vercel.app"
+    ...(process.env.FRONTEND_ORIGIN ?? 'http://localhost:3000')
+      .split(',')
+      .map((o) => o.trim()),
   ],
 });

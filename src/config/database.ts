@@ -17,6 +17,7 @@ export async function connectDB(): Promise<void> {
 
     const conn = await mongoose.connect(config.mongo.uri, {
       // Mongoose 7+ uses these defaults, listed here for clarity
+      dbName: 'smartrecipe',
       serverSelectionTimeoutMS: 5000,
     });
 
